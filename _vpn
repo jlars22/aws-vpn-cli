@@ -10,6 +10,7 @@ _vpn() {
     'ls:List available profiles'
     'status:Show connection status'
     'disconnect:Disconnect from a profile'
+    'disc:Disconnect from a profile'
     'down:Disconnect from a profile'
     'logs:Tail the connection log'
     'setup-sudo:Skip password prompts'
@@ -32,7 +33,7 @@ for slug, p in sorted(profiles.items()):
     _describe -t commands 'command' commands -- profiles
   elif (( CURRENT == 3 )); then
     case "${words[2]}" in
-      disconnect|down)
+      disconnect|disc|down)
         local -a disconnect_opts=('all:Disconnect all active connections')
         _describe -t disconnect-opts 'option' disconnect_opts -- profiles
         ;;

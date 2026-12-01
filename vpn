@@ -977,7 +977,7 @@ case "${1:-}" in
   import)            cmd_import ;;
   list|ls)           cmd_list ;;
   status)            cmd_status ;;
-  disconnect|down)   cmd_disconnect "${2:-}" ;;
+  disconnect|disc|down) cmd_disconnect "${2:-}" ;;
   setup-sudo)        cmd_setup_sudo ;;
   logs)              cmd_logs "${2:-}" ;;
   all)               cmd_connect_all ;;

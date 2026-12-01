@@ -1,7 +1,7 @@
 _vpn() {
   local cur="${COMP_WORDS[COMP_CWORD]}"
   local prev="${COMP_WORDS[COMP_CWORD-1]}"
-  local commands="import list ls status all disconnect down logs setup-sudo"
+  local commands="import list ls status all disconnect disc down logs setup-sudo"
 
   local config_dir="${XDG_CONFIG_HOME:-$HOME/.config}/aws-vpn-cli"
   local profiles_file="$config_dir/profiles.json"
@@ -16,7 +16,7 @@ print(' '.join(profiles))
   fi
 
   case "$prev" in
-    disconnect|down)
+    disconnect|disc|down)
       mapfile -t COMPREPLY < <(compgen -W "all $profiles" -- "$cur")
       ;;
     logs)
